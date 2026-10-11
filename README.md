@@ -10,7 +10,7 @@ macOS, Linux and Android preview development is in [ports/](ports/README.md). Th
 
 - Website: https://karbs.antideploy.app
 - Publisher: Dwij Kansagara
-- Support: kansagara.dwij@gmail.com
+- Support: work.dwijkansagara@gmail.com
 - Original source: [Louis-CFM/coucou](https://github.com/Louis-CFM/coucou), MIT
 
 ## Features

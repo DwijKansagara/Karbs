@@ -26,3 +26,9 @@ async function loadPreviews(){
  }catch{status.textContent='Native preview downloads are not available here yet. Check GitHub releases for verified builds.';for(const id of Object.keys(options)){const button=document.getElementById(id);button.hidden=true;button.removeAttribute('href');}}
 }
 loadPreviews();
+
+const karbsHairline=document.getElementById('karbsHairline'),karbsSvg=karbsHairline&&karbsHairline.querySelector('.karbs-hairline');
+if(karbsHairline&&karbsSvg&&window.matchMedia('(prefers-reduced-motion: no-preference)').matches){
+ karbsHairline.addEventListener('pointermove',e=>{const r=karbsHairline.getBoundingClientRect(),nx=((e.clientX-r.left)/r.width-.5)*2,ny=((e.clientY-r.top)/r.height-.5)*2;karbsSvg.style.transform=`perspective(460px) rotateX(${(-ny*5).toFixed(2)}deg) rotateY(${(nx*6).toFixed(2)}deg)`;});
+ karbsHairline.addEventListener('pointerleave',()=>{karbsSvg.style.transform='';});
+}

@@ -1,6 +1,7 @@
 "use strict";
 async function loadRelease(){
  const status=document.getElementById('release-status'),button=document.getElementById('windows-download'),detail=document.getElementById('windows-detail');
+ if(!status||!button||!detail)return;
  try{
   const response=await fetch('https://api.github.com/repos/DwijKansagara/Karbs/releases/latest',{signal:AbortSignal.timeout(10000),headers:{Accept:'application/vnd.github+json'}});
   if(response.status===404){status.textContent='The first Windows installer is being prepared. No published download is available yet.';detail.textContent='View release progress and source on GitHub.';return;}
@@ -21,9 +22,9 @@ async function loadPreviews(){
   const response=await fetch('https://api.github.com/repos/DwijKansagara/Karbs/releases/tags/'+tag,{signal:AbortSignal.timeout(10000),headers:{Accept:'application/vnd.github+json'}});
   if(!response.ok)throw new Error('Preview unavailable');const release=await response.json();if(release.draft||!release.prerelease||release.tag_name!==tag)throw new Error('Unexpected preview release');
   for(const[id,name]of Object.entries(options)){const asset=release.assets.find(a=>a.name===name&&a.state==='uploaded'&&a.size>0&&a.browser_download_url==='https://github.com/DwijKansagara/Karbs/releases/download/'+tag+'/'+name);if(!asset)throw new Error('Missing platform artifact');}
-  for(const[id,name]of Object.entries(options)){const button=document.getElementById(id);button.href=release.assets.find(a=>a.name===name).browser_download_url;button.hidden=false;}
-  status.textContent='Native preview 0.3.0: macOS, Linux and Android downloads are available. Read the platform limitations before installing.';
- }catch{status.textContent='Native preview downloads are not available here yet. Check GitHub releases for verified builds.';for(const id of Object.keys(options)){const button=document.getElementById(id);button.hidden=true;button.removeAttribute('href');}}
+  for(const[id,name]of Object.entries(options)){const button=document.getElementById(id);const matched=release.assets.find(a=>a.name===name);if(button&&matched){button.href=matched.browser_download_url;button.hidden=false;}}
+  if(status)status.textContent='Native preview 0.3.0: macOS, Linux and Android downloads are available. Read the platform limitations before installing.';
+ }catch{if(status)status.textContent='Native preview downloads are not available here yet. Check GitHub releases for verified builds.';for(const id of Object.keys(options)){const button=document.getElementById(id);if(button){button.hidden=true;button.removeAttribute('href');}}}
 }
 loadPreviews();
 
